@@ -1,12 +1,12 @@
-body.admin{background:#06150f}
+body.admin{}
 .adm{display:flex;min-height:100vh}
-.adm-side{width:220px;flex:none;background:#04110c;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.adm-side{width:220px;flex:none;background:linear-gradient(#2e1a0c,#1a0e07);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
 .adm-brand{font-family:var(--title);font-weight:800;color:var(--gold);text-decoration:none;font-size:18px;display:flex;align-items:center;gap:8px}
 .adm-brand small{font-family:var(--font);color:var(--muted);font-size:11px;font-weight:700}
 .mini-logo{width:14px;height:24px;border-radius:4px;background:linear-gradient(#fffdf6,#e8dcc2);box-shadow:0 2px 6px rgba(0,0,0,.4);display:inline-block}
 #adm-nav{display:flex;flex-direction:column;gap:4px}
 #adm-nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
-#adm-nav button.on{background:rgba(29,138,92,.25);color:#fff}
+#adm-nav button.on{background:rgba(142,27,43,.45);color:#fff}
 .adm-back{margin-top:auto;color:var(--muted);text-decoration:none;font-size:13px;font-weight:700}
 .adm-main{flex:1;min-width:0;padding:20px 22px 60px}
 .adm-main h1{font-family:var(--title);font-size:22px;margin:6px 0 14px}
@@ -24,7 +24,7 @@ body.admin{background:#06150f}
 .panel h3{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .chart{display:flex;align-items:flex-end;gap:6px;height:170px}
 .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.chart .col i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),#1d8a5c)}
+.chart .col i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),#8e1b2b)}
 .chart .col small{font-size:9.5px;color:var(--muted)}
 .mode-row{margin-bottom:10px;font-size:13px;font-weight:700}
 .mode-row .bar{margin-top:5px}
@@ -47,7 +47,7 @@ body.admin{background:#06150f}
 .rules-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
 .rules-form select,.rules-form input[type=number]{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);font:600 14px var(--font)}
 .rules-form .full{grid-column:1/-1}
-.adm-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#0f3a29;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;opacity:0;transition:.25s;z-index:60}
+.adm-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#3a2112;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;opacity:0;transition:.25s;z-index:60}
 .adm-toast.show{opacity:1;transform:translateX(-50%)}
 @media (max-width:800px){
   .adm{flex-direction:column}
@@ -63,3 +63,5 @@ body.admin{background:#06150f}
   .adm-grid{grid-template-columns:1fr}
   .rules-form{grid-template-columns:1fr}
 }
+.adm-main h1{color:var(--gold)} .panel,.kpi{background:var(--card)} .kpi b{font-family:var(--title)}
+.kpi b,.tbl td,.chart small{font-variant-numeric:lining-nums tabular-nums}

@@ -17,7 +17,7 @@
   var rooms = [];
   for (var r = 0; r < 9; r++) {
     var m = modeKeys[r % 3];
-    rooms.push({ id: 'R-' + (5120 + r * 3), name: ['Вечірня партія', 'Профі 2 на 2', "Обов'язковий для своїх", 'Новачки', 'Кавʼярня «Рамін»', "Турнір п'ятниці", 'Нічна риба', 'Сімейна', 'Ліга 151'][r], mode: m, players: ri(1, 4), target: [61, 101, 151][ri(0, 2)], specs: ri(0, 12), state: r % 3 === 1 ? 'live' : 'wait', host: NICKS[ri(0, NICKS.length - 1)] });
+    rooms.push({ id: 'R-' + (5120 + r * 3), name: ['Вечірня партія', 'Профі 2 на 2', "Обов'язковий для своїх", 'Новачки', 'Чайхана «Рамін»', "Турнір п'ятниці", 'Нічна риба', 'Сімейна', 'Ліга 151'][r], mode: m, players: ri(1, 4), target: [61, 101, 151][ri(0, 2)], specs: ri(0, 12), state: r % 3 === 1 ? 'live' : 'wait', host: NICKS[ri(0, NICKS.length - 1)] });
   }
   rooms.forEach(function (x) { if (x.players === 4) x.state = 'live'; });
   var history = [];
