@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#06231a">
+<title>«Стратегія» — онлайн-доміно на 4 гравців (демо)</title>
+<meta name="description" content="Демо-концепт онлайн-гри в доміно «Стратегія»: 4 гравці, боти, режим 2 на 2, лобі, офіціант Рамін, адмін-панель.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="app">
+  <div class="demo-badge" title="Це демонстраційний концепт для оцінки підходу">Демо-концепт</div>
+
+  <!-- ============ МЕНЮ ============ -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-wrap">
+      <header class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <div class="logo-tile t1"></div><div class="logo-tile t2"></div>
+        </div>
+        <h1 class="brand-title">Стратегія</h1>
+        <p class="brand-sub">Онлайн-доміно на 4 гравців</p>
+        <div class="wallet"><span class="chip-ico"></span><b id="wallet-balance">1000</b> фішок</div>
+      </header>
+
+      <div class="card">
+        <div class="field-label">Режим гри</div>
+        <div class="seg" data-setting="mode">
+          <button data-value="standard" class="on">Стандарт</button>
+          <button data-value="mandatory">Обов'язковий</button>
+          <button data-value="teams">2 на 2</button>
+        </div>
+        <p class="hint" id="mode-hint"></p>
+
+        <div class="grid2">
+          <div>
+            <div class="field-label">Гра до</div>
+            <div class="seg small" data-setting="target">
+              <button data-value="61">61</button>
+              <button data-value="101" class="on">101</button>
+              <button data-value="151">151</button>
+            </div>
+          </div>
+          <div>
+            <div class="field-label">Боти</div>
+            <div class="seg small" data-setting="level">
+              <button data-value="easy">Прості</button>
+              <button data-value="smart" class="on">Розумні</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <div class="field-label">Роздача <span class="cfg-tag">налаштовується</span></div>
+            <div class="seg small" data-setting="deal">
+              <button data-value="safe" class="on">Безпечна</button>
+              <button data-value="risky">Ризикована</button>
+            </div>
+          </div>
+          <div>
+            <div class="field-label">Ставка</div>
+            <div class="seg small" data-setting="bet">
+              <button data-value="0">0</button>
+              <button data-value="50" class="on">50</button>
+              <button data-value="200">200</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-lastseven" checked>
+          <span class="tgl"></span>
+          <span>Правило «останніх семи» <span class="cfg-tag">налаштовується</span></span>
+        </label>
+      </div>
+
+      <button class="btn primary big" id="btn-play">Грати з ботами</button>
+      <div class="menu-row">
+        <button class="btn ghost" id="btn-lobby">Лобі / Онлайн</button>
+        <button class="btn ghost" id="btn-rules">Правила</button>
+      </div>
+      <a class="btn ghost wide" href="admin.html" id="btn-admin">Адмін-панель (демо)</a>
+
+      <div class="menu-ramin">
+        <div class="ramin-mini" id="menu-ramin"></div>
+        <div class="bubble static">Салам! Я Рамін, ваш офіціант. Сідайте, чай уже несу ☕</div>
+      </div>
+      <p class="foot-note">Демо-концепт. У повній версії правила та очки рахує сервер, гра йде онлайн у реальному часі.</p>
+    </div>
+  </section>
+
+  <!-- ============ ГРА ============ -->
+  <section id="screen-game" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" id="btn-exit" aria-label="Меню">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="round-info"><span id="round-label">Раунд 1</span><small id="target-label">до 101</small></div>
+      <div class="scoreboard" id="scoreboard"></div>
+      <button class="icon-btn" id="btn-sound" aria-label="Звук">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="snd-wave" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="table" id="table">
+      <div class="felt-ring"></div>
+      <div class="seat seat-top" id="seat-2"></div>
+      <div class="seat seat-left" id="seat-1"></div>
+      <div class="seat seat-right" id="seat-3"></div>
+      <div class="board-wrap" id="board-wrap"><div class="board" id="board"></div></div>
+      <div class="spectators" id="spectators"></div>
+      <div class="ramin-on-table" id="ramin-table">
+        <div class="ramin-svg" id="ramin-svg"></div>
+        <div class="bubble" id="ramin-bubble"></div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="ends-info" id="ends-info"></div>
+    </div>
+
+    <div class="me-bar">
+      <div class="me-info">
+        <div class="seat-self" id="seat-0"></div>
+        <div class="me-actions">
+          <div class="timer" id="timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="tr-bg"/><circle cx="18" cy="18" r="15.5" class="tr-fg" id="timer-ring"/></svg><span id="timer-num">20</span></div>
+          <button class="btn small ramin-btn" id="btn-hint" title="Рамін підкаже хід, але це коштує очок">Підказка Раміна <b>−5</b></button>
+        </div>
+      </div>
+      <div class="hand" id="hand"></div>
+    </div>
+
+    <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+  </section>
+
+  <!-- ============ ЛОБІ ============ -->
+  <section id="screen-lobby" class="screen">
+    <div class="page">
+      <div class="page-head">
+        <button class="icon-btn" data-go="menu" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Лобі</h2>
+        <span class="online-dot">онлайн <b id="online-count">1 284</b></span>
+      </div>
+      <div class="note-banner">Це макет лобі. У повній версії кімнати, запрошення й гра працюють онлайн у реальному часі через WebSocket-сервер.</div>
+      <div id="lobby-list-view">
+        <div class="lobby-actions">
+          <button class="btn primary" id="btn-create-room">+ Створити кімнату</button>
+          <button class="btn ghost" id="btn-quick">Швидка гра</button>
+        </div>
+        <div class="filter-row" id="room-filter">
+          <button class="pill on" data-f="all">Усі</button>
+          <button class="pill" data-f="standard">Стандарт</button>
+          <button class="pill" data-f="mandatory">Обов'язковий</button>
+          <button class="pill" data-f="teams">2 на 2</button>
+        </div>
+        <div class="rooms" id="rooms"></div>
+      </div>
+      <div id="lobby-wait-view" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ ПРАВИЛА ============ -->
+  <section id="screen-rules" class="screen">
+    <div class="page">
+      <div class="page-head">
+        <button class="icon-btn" data-go="menu" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Правила демо</h2>
+      </div>
+      <div class="card rules">
+        <h3>Базові правила (реалізовано)</h3>
+        <ul>
+          <li>Набір дубль-шість, 28 кісток, 4 гравці по 7 кісток.</li>
+          <li>Перший раунд починає власник найстаршого дубля (6:6) і ходить ним. Далі першим ходить переможець попереднього раунду.</li>
+          <li>Кістку ставлять до будь-якого вільного кінця з тим самим числом. Якщо підходять обидва кінці, гравець сам обирає кінець.</li>
+          <li>Немає ходу — автоматичний пропуск.</li>
+          <li>«Доміно»: хто першим виклав усі кістки, отримує суму очок на руках суперників.</li>
+          <li>«Риба» (гра заблокована): перемагає той, у кого найменше очок на руках. Якщо очок порівну — нічия, очки не нараховуються.</li>
+          <li>У режимі 2 на 2 партнер сидить навпроти, очки командні.</li>
+          <li>Матч триває до цілі (61 / 101 / 151), після чого оголошується переможець.</li>
+        </ul>
+        <h3>Спецправила <span class="cfg-tag">налаштовується під ваші правила</span></h3>
+        <p class="hint">Нижче тимчасова логіка-заглушка. Точні правила замовника переносяться в конфігурацію рушія без переписування гри.</p>
+        <ul>
+          <li><b>Обов'язковий:</b> якщо дубль підходить, ходити треба ним; за пропуск ходу знімається 5 очок.</li>
+          <li><b>Безпечна роздача:</b> перероздача, якщо в когось 5+ дублів. <b>Ризикована:</b> без перероздачі, очки раунду ×2.</li>
+          <li><b>«Останні сім»:</b> коли до цілі лишилося ≤ 7 очок, раунд треба закрити «доміно», бо «риба» не зараховується.</li>
+          <li><b>Рамін:</b> підказка ходу знімає 5 очок (механіка зниження очок).</li>
+          <li>Бонуси за кістки, штрафи за зайві чи недостатні кістки, ставки: окремі пункти конфігурації.</li>
+        </ul>
+        <pre class="cfg-code" id="cfg-code"></pre>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/rules.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ramin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
