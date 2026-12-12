@@ -62,3 +62,42 @@ void writeWallet(int v) {
     web.window.localStorage.setItem('str_wallet', '$v');
   } catch (_) {}
 }
+
+String? readPref(String k) {
+  try {
+    return web.window.localStorage.getItem(k);
+  } catch (_) {
+    return null;
+  }
+}
+
+void writePref(String k, String v) {
+  try {
+    web.window.localStorage.setItem(k, v);
+  } catch (_) {}
+}
+
+/// «Гнів Раміна»: гуркіт, удар гонга та шипіння окропу
+void wrathSound() {
+  tone(70, .7, type: 'sawtooth', vol: .09);
+  tone(98, .6, type: 'square', vol: .05);
+  Future.delayed(const Duration(milliseconds: 90), () => tone(55, .9, type: 'sawtooth', vol: .08));
+  Future.delayed(const Duration(milliseconds: 160), () {
+    tone(196, 1.1, type: 'triangle', vol: .07);
+    tone(293, .9, type: 'sine', vol: .04);
+  });
+  for (var i = 0; i < 6; i++) {
+    Future.delayed(Duration(milliseconds: 380 + i * 45), () => tone(1800 + i * 260.0, .05, type: 'sawtooth', vol: .012));
+  }
+}
+
+void winTrickSound() {
+  tone(523, .09, type: 'sine', vol: .04);
+  Future.delayed(const Duration(milliseconds: 80), () => tone(784, .14, type: 'sine', vol: .04));
+}
+
+void chimeSound() {
+  for (final (i, f) in [523.0, 659.0, 784.0, 1046.0].indexed) {
+    Future.delayed(Duration(milliseconds: i * 110), () => tone(f, .35, type: 'sine', vol: .045));
+  }
+}

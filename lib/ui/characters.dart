@@ -89,3 +89,38 @@ String raminLine(String kind) {
   final a = _lines[kind] ?? _lines['good']!;
   return a[_rnd.nextInt(a.length)];
 }
+
+/// «Гнів Раміна»: червоне обличчя, зведені брови, пара з голови й таця з окропом
+const raminAngrySvg = r'''<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="rv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b2416"/><stop offset="1" stop-color="#1c0f08"/></linearGradient>
+<linearGradient id="rs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f29a76"/><stop offset="1" stop-color="#c9563c"/></linearGradient>
+<linearGradient id="tea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d4462a"/><stop offset="1" stop-color="#8f1d0e"/></linearGradient>
+<linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b9781f"/></linearGradient></defs>
+<path d="M22 150c0-34 16-52 38-52s38 18 38 52z" fill="#f6efe2"/>
+<path d="M22 150c0-30 10-46 24-50l14 30 14-30c14 4 24 20 24 50z" fill="url(#rv)"/>
+<path d="M30 150c2-20 8-34 18-42M90 150c-2-20-8-34-18-42" stroke="url(#gd)" stroke-width="1.6" fill="none"/>
+<path d="M52 104l8 6 8-6-8 10z" fill="#8e1b2b"/><circle cx="60" cy="108" r="2.4" fill="#e8b95a"/>
+<circle cx="60" cy="124" r="1.8" fill="#e8b95a"/><circle cx="60" cy="134" r="1.8" fill="#e8b95a"/>
+<path d="M92 118c8-6 12-14 13-22" stroke="#f6efe2" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="105" cy="95" r="5" fill="url(#rs)"/>
+<ellipse cx="100" cy="90" rx="21" ry="4.6" fill="url(#gd)" stroke="#8a5a16" stroke-width="1.2"/>
+<path d="M85 88c0-7 1-10 2.5-12h5c1.5 2 2.5 5 2.5 12z" fill="url(#tea)" stroke="#f3d79a" stroke-width=".9"/>
+<path d="M95.5 88c0-7 1-10 2.5-12h5c1.5 2 2.5 5 2.5 12z" fill="url(#tea)" stroke="#f3d79a" stroke-width=".9"/>
+<path d="M106 88c0-7 1-10 2.5-12h5c1.5 2 2.5 5 2.5 12z" fill="url(#tea)" stroke="#f3d79a" stroke-width=".9"/>
+<path d="M90 72c-2-3 2-5 0-8M100.5 72c-2-3 2-5 0-8M111 72c-2-3 2-5 0-8" stroke="#ff8a3a" stroke-width="2.4" fill="none" opacity=".95" stroke-linecap="round"/>
+<rect x="53" y="88" width="14" height="14" rx="5" fill="url(#rs)"/>
+<ellipse cx="60" cy="62" rx="27" ry="30" fill="url(#rs)"/>
+<ellipse cx="33" cy="64" rx="5" ry="7" fill="#d79a6e"/><ellipse cx="87" cy="64" rx="5" ry="7" fill="#d79a6e"/>
+<path d="M34 50c0-20 12-28 26-28s26 8 26 28c-6-4-16-6-26-6s-20 2-26 6z" fill="#8e1b2b"/>
+<path d="M34 50c6-4 16-6 26-6s20 2 26 6" stroke="url(#gd)" stroke-width="2.4" fill="none"/>
+<path d="M40 40l4-6 4 6M56 34l4-6 4 6M72 40l4-6 4 6" stroke="#e8b95a" stroke-width="1.2" fill="none"/>
+<path d="M39 49l16 7M81 49l-16 7" stroke="#1c1410" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+<ellipse cx="48" cy="61" rx="3.2" ry="3.8" fill="#5a0a0a"/><ellipse cx="72" cy="61" rx="3.2" ry="3.8" fill="#5a0a0a"/>
+<circle cx="49.2" cy="59.6" r="1.1" fill="#fff"/><circle cx="73.2" cy="59.6" r="1.1" fill="#fff"/>
+<path d="M60 61c-3 8-4 12 0 13" stroke="#b97a52" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="42" cy="72" r="5" fill="#e0301e" opacity=".7"/><circle cx="78" cy="72" r="5" fill="#e0301e" opacity=".7"/>
+<path d="M60 76c-6-4-14-4-20 2 6 0 10 2 13 2 3 0 5-1 7-2 2 1 4 2 7 2 3 0 7-2 13-2-6-6-14-6-20-2z" fill="#1c1410"/>
+<path d="M49 87q11 -8 22 0" stroke="#7a2e22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M24 34c-6-5 1-9-4-14M96 34c6-5-1-9 4-14M60 18c-4-5 3-8-1-14" stroke="#ffb070" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M88 40q4 3 0 7M96 40q-4 3 0 7M88 40q4-4 8 0M88 47q4 4 8 0" stroke="#ff2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>''';

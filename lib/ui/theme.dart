@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Палітра «нічної чайхани»
@@ -221,7 +222,7 @@ class DemoBadge extends StatelessWidget {
             borderRadius: BorderRadius.circular(99),
             border: Border.all(color: K.gold.withValues(alpha: .6)),
           ),
-          child: Text('ДЕМО-КОНЦЕПТ', style: ui(small ? 8.5 : 10.5, color: K.gold, w: FontWeight.w800, ls: .8)),
+          child: Text(tr('demoBadge'), style: ui(small ? 8.5 : 10.5, color: K.gold, w: FontWeight.w800, ls: .8)),
         ),
       );
 }

@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'characters.dart';
 import 'painters.dart';
 import 'theme.dart';
+import '../i18n.dart';
+import '../util/web_bridge.dart';
 
 class WoodBackground extends StatelessWidget {
   final Widget child;
@@ -313,5 +315,132 @@ class Pill extends StatelessWidget {
           if (icon != null) ...[Icon(icon, size: 11, color: K.gold), const SizedBox(width: 4)],
           Text(text, style: ui(11, color: K.muted, w: FontWeight.w700)),
         ]),
+      );
+}
+
+
+/// Армуду — грушоподібна склянка бакинського чаю на блюдці
+class ArmuduGlass extends StatelessWidget {
+  final double size;
+  const ArmuduGlass({super.key, this.size = 36});
+  @override
+  Widget build(BuildContext context) => SizedBox(width: size, height: size * 1.15, child: CustomPaint(painter: _ArmuduPainter()));
+}
+
+class _ArmuduPainter extends CustomPainter {
+  @override
+  void paint(Canvas c, Size s) {
+    final w = s.width, h = s.height;
+    // блюдце
+    c.drawOval(Rect.fromCenter(center: Offset(w / 2, h * .92), width: w * .98, height: h * .14), Paint()..color = const Color(0xFF8E1B2B));
+    c.drawOval(Rect.fromCenter(center: Offset(w / 2, h * .9), width: w * .98, height: h * .12),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2
+          ..shader = goldGradient.createShader(Offset.zero & s));
+    // склянка-груша
+    final glass = Path()
+      ..moveTo(w * .26, h * .12)
+      ..lineTo(w * .74, h * .12)
+      ..cubicTo(w * .74, h * .3, w * .56, h * .36, w * .58, h * .48)
+      ..cubicTo(w * .6, h * .62, w * .8, h * .66, w * .74, h * .82)
+      ..quadraticBezierTo(w * .7, h * .88, w / 2, h * .88)
+      ..quadraticBezierTo(w * .3, h * .88, w * .26, h * .82)
+      ..cubicTo(w * .2, h * .66, w * .4, h * .62, w * .42, h * .48)
+      ..cubicTo(w * .44, h * .36, w * .26, h * .3, w * .26, h * .12)
+      ..close();
+    final tea = Path()
+      ..moveTo(w * .3, h * .24)
+      ..lineTo(w * .7, h * .24)
+      ..cubicTo(w * .68, h * .33, w * .55, h * .37, w * .57, h * .48)
+      ..cubicTo(w * .59, h * .62, w * .78, h * .66, w * .72, h * .81)
+      ..quadraticBezierTo(w * .68, h * .86, w / 2, h * .86)
+      ..quadraticBezierTo(w * .32, h * .86, w * .28, h * .81)
+      ..cubicTo(w * .22, h * .66, w * .41, h * .62, w * .43, h * .48)
+      ..cubicTo(w * .45, h * .37, w * .32, h * .33, w * .3, h * .24)
+      ..close();
+    c.drawPath(glass, Paint()..color = const Color(0x33FFFFFF));
+    c.drawPath(
+        tea,
+        Paint()
+          ..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFE0582A), Color(0xFF8F1D0E)])
+              .createShader(Offset.zero & s));
+    c.drawPath(
+        glass,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..color = const Color(0xCCFFF3D6));
+    c.drawLine(Offset(w * .25, h * .12), Offset(w * .75, h * .12),
+        Paint()
+          ..strokeWidth = 2
+          ..shader = goldGradient.createShader(Offset.zero & s));
+    // блик і пара
+    c.drawLine(Offset(w * .35, h * .3), Offset(w * .4, h * .44), Paint()
+      ..strokeWidth = 1.4
+      ..color = const Color(0x88FFFFFF));
+    final steam = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0x77FFFFFF);
+    for (final x in [.42, .58]) {
+      c.drawPath(
+          Path()
+            ..moveTo(w * x, h * .08)
+            ..quadraticBezierTo(w * (x - .06), h * .03, w * x, -h * .02),
+          steam);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Перемикач мови в один дотик: AZ → RU → UA
+class LangPill extends StatelessWidget {
+  const LangPill({super.key});
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<String>(
+        valueListenable: lang,
+        builder: (_, l, __) => GestureDetector(
+          onTap: () {
+            clickSound();
+            cycleLang();
+          },
+          child: Container(
+            height: 34,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: BoxDecoration(
+              color: const Color(0x99000000),
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: K.gold, width: 1.3),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              for (final x in langs)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(99),
+                    gradient: x == l ? goldGradient : null,
+                  ),
+                  child: Text(langLabels[x]!, style: ui(10.5, color: x == l ? const Color(0xFF2E1A04) : K.muted, w: FontWeight.w900)),
+                ),
+            ]),
+          ),
+        ),
+      );
+}
+
+class LangSeg extends StatelessWidget {
+  const LangSeg({super.key});
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<String>(
+        valueListenable: lang,
+        builder: (_, l, __) => Seg<String>(
+          items: const [('az', 'Azərbaycanca'), ('ru', 'Русский'), ('uk', 'Українська')],
+          value: l,
+          onChanged: setLang,
+        ),
       );
 }
