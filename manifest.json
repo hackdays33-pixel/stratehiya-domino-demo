@@ -1,11 +1,11 @@
 {
-  "name": "Стратегія — онлайн-доміно",
-  "short_name": "Стратегія",
+  "name": "Strateji — sifarişli domino",
+  "short_name": "Strateji",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#1e110a",
   "theme_color": "#1e110a",
-  "description": "Демо-концепт онлайн-доміно на 4 гравців",
+  "description": "Strateji — sifarişli domino, 4 oyunçu",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
