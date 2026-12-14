@@ -50,7 +50,7 @@ class RulesScreen extends StatelessWidget {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         for (final s in rulesList('sections')) _block(s),
                         const SizedBox(height: 4),
-                        Text(tr('colDelta').toUpperCase() + ' · Puanlama', style: ui(12, color: K.muted, w: FontWeight.w800, ls: 1.2)),
+                        Text(tr('colDelta').toUpperCase(), style: ui(12, color: K.muted, w: FontWeight.w800, ls: 1.2)),
                         const SizedBox(height: 8),
                         for (final s in rulesList('scoring')) _block(s, score: true),
                       ]),

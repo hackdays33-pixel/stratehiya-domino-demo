@@ -89,6 +89,17 @@ void paintTile(Canvas c, double u, int top, int bottom,
   final dbl = top == bottom;
   _pips(c, u, 0, top, dbl);
   _pips(c, u, u, bottom, dbl);
+  // Roker 1:0 — the star tile
+  if ((top == 1 && bottom == 0) || (top == 0 && bottom == 1)) {
+    final sc = Offset(u / 2, top == 0 ? u * .5 : u * 1.5);
+    final star = starPath(sc, u * .3, u * .13, 5);
+    c.drawPath(star.shift(Offset(0, u * .03)), Paint()..color = const Color(0x66000000));
+    c.drawPath(
+        star,
+        Paint()
+          ..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFE9A8), Color(0xFFE2A845), Color(0xFF9A6416)])
+              .createShader(Rect.fromCircle(center: sc, radius: u * .3)));
+  }
 }
 
 void _pips(Canvas c, double u, double y0, int v, bool dbl) {

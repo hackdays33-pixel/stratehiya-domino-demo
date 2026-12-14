@@ -42,27 +42,6 @@ void clackSound() {
   Future.delayed(const Duration(milliseconds: 25), () => tone(340, .05, vol: .035));
 }
 
-void goTo(String url) {
-  web.window.location.href = url;
-}
-
-String pageUrl() => web.window.location.href;
-
-int readWallet() {
-  try {
-    final v = web.window.localStorage.getItem('str_wallet');
-    return int.tryParse(v ?? '') ?? 1000;
-  } catch (_) {
-    return 1000;
-  }
-}
-
-void writeWallet(int v) {
-  try {
-    web.window.localStorage.setItem('str_wallet', '$v');
-  } catch (_) {}
-}
-
 String? readPref(String k) {
   try {
     return web.window.localStorage.getItem(k);

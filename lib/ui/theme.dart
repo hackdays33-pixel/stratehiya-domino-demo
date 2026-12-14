@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../i18n.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Палітра «нічної чайхани»
@@ -207,23 +206,6 @@ class CfgTag extends StatelessWidget {
           border: Border.all(color: K.gold.withValues(alpha: .45)),
         ),
         child: Text(text, style: ui(9.5, color: K.gold, w: FontWeight.w800)),
-      );
-}
-
-class DemoBadge extends StatelessWidget {
-  final bool small;
-  const DemoBadge({super.key, this.small = false});
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: small ? 7 : 10, vertical: small ? 3 : 5),
-          decoration: BoxDecoration(
-            color: const Color(0xB3000000),
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: K.gold.withValues(alpha: .6)),
-          ),
-          child: Text(tr('demoBadge'), style: ui(small ? 8.5 : 10.5, color: K.gold, w: FontWeight.w800, ls: .8)),
-        ),
       );
 }
 

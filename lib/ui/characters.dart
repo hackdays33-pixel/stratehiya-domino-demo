@@ -1,4 +1,3 @@
-import 'dart:math';
 
 /// Персонажі: офіціант Рамін і глядачі (SVG)
 const raminSvg = '''<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
@@ -56,10 +55,14 @@ const botFaces = [
   Face('#2b5d8a', '#222'),
 ];
 
-const spectators = [
-  ('Оксана', Face('#a8435a', '#5b2a14', long: true)),
-  ('Тарас', Face('#3d6f8e', '#2b1d14')),
-  ('Ельдар', Face('#b08a2a', '#111', beard: true)),
+/// Table guests (section 14): Mehdi əmi, Edik, Pele, Xudu, Şamil, Meqi
+const guestFaces = [
+  Face('#6d5a3a', '#d8d2c6', beard: true),
+  Face('#2f6f5a', '#1b1410'),
+  Face('#3b4f8f', '#0e0e0e'),
+  Face('#8a3b2a', '#4a2a14', beard: true),
+  Face('#4b6b2a', '#2a1a0e'),
+  Face('#9c3f6e', '#7a3a18', long: true),
 ];
 
 const trophySvg = '''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -72,23 +75,6 @@ const trophySvg = '''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"
 <path d="M26 14l2 5 5 .5-4 3.5 1.2 5L26 25.5 21.8 28 23 23l-4-3.5 5-.5z" fill="#fff8e0" opacity=".85"/>
 </svg>''';
 
-final _rnd = Random();
-const _lines = {
-  'greet': ['Салам! Сідайте зручніше, чай уже несу.', 'Ласкаво просимо до «Стратегії»!', 'Гарної гри, друзі! Я поруч, якщо що.'],
-  'double': ['Ого, дубль! Сильно.', 'Дубль на столі, тримайтеся!', 'Оце хід!'],
-  'pass': ['Пас… буває.', 'Нема чим ходити? Ще чаю?', 'Пропуск. Не здавайтеся!'],
-  'good': ['Гарний хід!', 'Красиво граєте.', 'Ось це стратегія!'],
-  'hint': ['Тихенько… спробуйте оцю.', 'Між нами: ця кістка краща.'],
-  'domino': ['Доміно! Браво!', 'Чистий стіл, вітаю!'],
-  'blocked': ['Риба! Рахуємо очки…', 'Гру заблоковано, рахуємо руки.'],
-  'lastSeven': ['Останні сім! Тепер лише «доміно».'],
-  'win': ['Вітаю переможця! Чай за рахунок закладу.'],
-  'lose': ['Нічого, наступного разу відіграєтеся!'],
-};
-String raminLine(String kind) {
-  final a = _lines[kind] ?? _lines['good']!;
-  return a[_rnd.nextInt(a.length)];
-}
 
 /// «Гнів Раміна»: червоне обличчя, зведені брови, пара з голови й таця з окропом
 const raminAngrySvg = r'''<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">

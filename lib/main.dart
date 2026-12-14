@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'game/controller.dart' show Settings;
+import 'engine/bid_ai.dart';
+import 'engine/bidding.dart';
 import 'game/trick_controller.dart';
 import 'i18n.dart';
 import 'ui/screens/trick_screen.dart';
-import 'ui/screens/lobby_screen.dart';
 import 'ui/screens/menu_screen.dart';
 import 'ui/screens/rules_screen.dart';
 import 'ui/theme.dart';
@@ -30,12 +30,11 @@ void main() {
       _err('Uncaught: ' + e.toString());
       return true;
     };
-    publishTStats();
     runApp(const StrategyApp());
   }, (e, st) => _err('Zone: ' + e.toString()));
 }
 
-enum Screen { menu, game, lobby, rules }
+enum Screen { menu, game, rules }
 
 class StrategyApp extends StatefulWidget {
   const StrategyApp({super.key});
@@ -45,9 +44,11 @@ class StrategyApp extends StatefulWidget {
 
 class _StrategyAppState extends State<StrategyApp> {
   final q = Uri.base.queryParameters;
-  late final ctl = TrickController(auto: q['auto'] == '1', fast: q['auto'] == '1' || q['fast'] == '1');
-  final settings = Settings();
+  // QA hooks (automated screenshots / soak tests) exist only with ?qa=1 and are invisible
+  late final bool qa = q['qa'] == '1';
+  late final ctl = TrickController(auto: qa && q['auto'] == '1', fast: qa && (q['auto'] == '1' || q['fast'] == '1'));
   Screen screen = Screen.menu;
+  Screen _rulesBack = Screen.menu;
   bool ready = false;
   Timer? _exportTimer;
 
@@ -60,12 +61,21 @@ class _StrategyAppState extends State<StrategyApp> {
   @override
   void initState() {
     super.initState();
+    qaMode = qa;
+    if (qa) ctl.rig = q['rig'];
     if (ctl.auto) soundOn = false;
     final l = q['lang'];
     if (l != null && langs.contains(l)) setLang(l);
+    final t = int.tryParse(readPref('str_target') ?? '');
+    if (t != null && t >= targetMin && t <= targetMax && t % targetStep == 0) ctl.target = t;
+    ctl.mecbur = readPref('str_mecbur') == '1';
+    ctl.level = readPref('str_level') == 'easy' ? Bot.easy : Bot.smart;
     lang.addListener(() => setState(() {}));
     _loadFonts();
-    _exportTimer = Timer.periodic(const Duration(milliseconds: 250), (_) => TestTargets.export());
+    if (qa) {
+      publishTStats();
+      _exportTimer = Timer.periodic(const Duration(milliseconds: 250), (_) => TestTargets.export());
+    }
   }
 
   Future<void> _loadFonts() async {
@@ -81,14 +91,12 @@ class _StrategyAppState extends State<StrategyApp> {
     } catch (_) {}
     if (!mounted) return;
     setState(() => ready = true);
-    final sc = q['screen'];
-    if (sc == 'lobby') setState(() => screen = Screen.lobby);
-    if (sc == 'rules') setState(() => screen = Screen.rules);
+    if (q['screen'] == 'rules') setState(() => screen = Screen.rules);
     if (ctl.auto) _play();
   }
 
-  void _play({List<String>? names, bool demo = false, bool wrath = false}) {
-    ctl.startMatch(botNames: names, demo: demo, wrathPreview: wrath);
+  void _play() {
+    ctl.startMatch();
     setState(() => screen = Screen.game);
   }
 
@@ -100,7 +108,7 @@ class _StrategyAppState extends State<StrategyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Strategiya — sifarişli domino',
+      title: 'Strateji',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: K.wood0, colorScheme: const ColorScheme.dark(primary: K.gold)),
       home: Scaffold(
@@ -113,21 +121,34 @@ class _StrategyAppState extends State<StrategyApp> {
                   child: switch (screen) {
                     Screen.menu => MenuScreen(
                         level: ctl.level,
-                        onLevel: (v) => setState(() => ctl.level = v),
-                        onPlay: () => _play(),
-                        onDemo: () => _play(demo: true),
-                        onWrath: () => _play(wrath: true),
-                        onLobby: () => setState(() => screen = Screen.lobby),
-                        onRules: () => setState(() => screen = Screen.rules),
-                        onAdmin: () => goTo('admin.html'),
+                        target: ctl.target,
+                        mecbur: ctl.mecbur,
+                        onLevel: (v) => setState(() {
+                          ctl.level = v;
+                          writePref('str_level', v.name);
+                        }),
+                        onTarget: (v) => setState(() {
+                          ctl.target = v.clamp(targetMin, targetMax);
+                          writePref('str_target', ctl.target.toString());
+                        }),
+                        onMecbur: (v) => setState(() {
+                          ctl.mecbur = v;
+                          writePref('str_mecbur', v ? '1' : '0');
+                        }),
+                        onPlay: _play,
+                        onRules: () => setState(() {
+                          _rulesBack = Screen.menu;
+                          screen = Screen.rules;
+                        }),
                       ),
-                    Screen.game => TrickScreen(ctl: ctl, onMenu: _menu, onRules: () => setState(() => screen = Screen.rules)),
-                    Screen.lobby => LobbyScreen(
-                        settings: settings,
-                        onBack: () => setState(() => screen = Screen.menu),
-                        onStart: (s, names, room) => _play(names: names),
-                      ),
-                    Screen.rules => RulesScreen(onBack: () => setState(() => screen = ctl.game != null && ctl.game!.history.isNotEmpty ? Screen.menu : Screen.menu)),
+                    Screen.game => TrickScreen(
+                        ctl: ctl,
+                        onMenu: _menu,
+                        onRules: () => setState(() {
+                          _rulesBack = Screen.game;
+                          screen = Screen.rules;
+                        })),
+                    Screen.rules => RulesScreen(onBack: () => setState(() => screen = ctl.game != null && _rulesBack == Screen.game ? Screen.game : Screen.menu)),
                   },
                 ),
               ),
